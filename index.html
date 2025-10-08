@@ -8,21 +8,112 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000411; /* Darker space blue */
+            color: #fff;
+            overflow: hidden;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .title-font {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        #reveal-card {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncier transition */
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 0 0 40px rgba(0, 255, 255, 0.3); /* Stronger glow */
+            border-width: 2px; /* Thicker border */
+        }
+
+        .scanning-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px; /* Thicker line */
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.9), transparent); /* Brighter line */
+            animation: scan 2.5s infinite ease-in-out; /* Slightly faster scan */
+            opacity: 0;
+        }
+        
+        #reveal-card.is-revealing .scanning-line {
+            opacity: 1;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            50% { top: 99%; }
+            100% { top: 0%; }
+        }
+
+        .final-grid-card {
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .final-grid-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .final-grid-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        /* Animation for revealing text/photo */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(30px); /* More pronounced initial displacement */
+            transition: opacity 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncier entry */
+        }
+        #reveal-card.is-revealing .reveal-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Staggered animation */
+        #reveal-card.is-revealing #reveal-position { transition-delay: 100ms; }
+        #reveal-card.is-revealing #reveal-photo-container { transition-delay: 300ms; }
+        #reveal-card.is-revealing #reveal-name { transition-delay: 500ms; }
+
+    </style>
 </head>
 <body class="p-4">
     <canvas id="bg-canvas"></canvas>
     <div class="content-wrapper">
         <!-- Start Screen --><div id="start-screen" class="text-center transition-opacity duration-1000">
             <div class="flex flex-col md:flex-row items-center justify-center mb-6 gap-6">
-                <img src="LDCE_LOGO.png" alt="LDCE Logo" class="h-24 md:h-32 opacity-90 animate-float">
-                <img src="IMG_20250721_230732.png" alt="PRAKALPA Logo" class="h-24 md:h-32 opacity-90 animate-float-delay">
+                <img src="LDCE_LOGO.png" alt="LDCE Logo" class="h-24 md:h-32 opacity-90">
+                <img src="IMG_20250721_230732.png" alt="PRAKALPA Logo" class="h-24 md:h-32 opacity-90">
             </div>
-            <h1 class="title-font text-5xl md:text-8xl font-black tracking-widest text-white uppercase animate-glow" style="text-shadow: 0 0 25px rgba(173, 216, 230, 0.9);">
+            <h1 class="title-font text-5xl md:text-8xl font-black tracking-widest text-white uppercase" style="text-shadow: 0 0 25px rgba(173, 216, 230, 0.9);">
                 PRAKALPA
             </h1>
             <p class="text-lg md:text-xl text-gray-300 mt-2">LDCE Space Club Council Reveal</p>
-            <button id="start-btn" class="mt-12 bg-cyan-500 text-black title-font font-bold py-3 px-8 rounded-lg text-xl hover:bg-cyan-400 hover:scale-105 transition-all duration-300 shadow-lg shadow-cyan-500/50 hover:shadow-cyan-400/80 animate-pulse-btn">
+            <button id="start-btn" class="mt-12 bg-cyan-500 text-black title-font font-bold py-3 px-8 rounded-lg text-xl hover:bg-cyan-400 hover:scale-105 transition-all duration-300 shadow-lg shadow-cyan-500/50 hover:shadow-cyan-400/80">
                 Begin The Ceremony
             </button>
             <p class="text-gray-400 mt-4 text-sm">Click or Press Spacebar to Begin</p>
