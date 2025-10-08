@@ -1,0 +1,144 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #000411; /* Darker space blue */
+    color: #fff;
+    overflow: hidden;
+}
+
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title-font {
+    font-family: 'Rajdhani', sans-serif;
+}
+
+#reveal-card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncier transition */
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 0 0 40px rgba(0, 255, 255, 0.3); /* Stronger glow */
+    border-width: 2px; /* Thicker border */
+}
+
+.scanning-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px; /* Thicker line */
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.9), transparent); /* Brighter line */
+    animation: scan 2.5s infinite ease-in-out; /* Slightly faster scan */
+    opacity: 0;
+}
+
+#reveal-card.is-revealing .scanning-line {
+    opacity: 1;
+}
+
+.final-grid-card {
+    transition: all 0.5s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.final-grid-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-grid-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+}
+
+/* Animation for revealing text/photo */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px); /* More pronounced initial displacement */
+    transition: opacity 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncier entry */
+}
+#reveal-card.is-revealing .reveal-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Staggered animation */
+#reveal-card.is-revealing #reveal-position { transition-delay: 100ms; }
+#reveal-card.is-revealing #reveal-photo-container { transition-delay: 300ms; }
+#reveal-card.is-revealing #reveal-name { transition-delay: 500ms; }
+
+
+/* --- NEW ANIMATIONS --- */
+
+.animate-glow {
+    animation: glow 3s ease-in-out infinite;
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+    animation: float 6s ease-in-out infinite 1s;
+}
+
+.animate-pulse-btn {
+    animation: pulse-btn 2s infinite;
+}
+
+@keyframes scan {
+    0% { top: 0%; }
+    50% { top: 99%; }
+    100% { top: 0%; }
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 15px rgba(173, 216, 230, 0.7);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(173, 216, 230, 1);
+  }
+}
+
+@keyframes float {
+	0% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-15px);
+	}
+	100% {
+		transform: translateY(0px);
+	}
+}
+
+@keyframes pulse-btn {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(0, 255, 255, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 255, 0);
+  }
+}
