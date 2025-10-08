@@ -116,7 +116,7 @@
             <button id="start-btn" class="mt-12 bg-cyan-500 text-black title-font font-bold py-3 px-8 rounded-lg text-xl hover:bg-cyan-400 hover:scale-105 transition-all duration-300 shadow-lg shadow-cyan-500/50 hover:shadow-cyan-400/80">
                 Begin The Ceremony
             </button>
-            <p class="text-gray-400 mt-4 text-sm">Click or Press Spacebar to Begin</p>
+            <p class="text-gray-400 mt-4 text-sm">Tap or Click to Begin</p>
         </div>
 
         <!-- Reveal Area --><div id="reveal-area" class="hidden w-full h-full flex flex-col items-center justify-center">
@@ -126,7 +126,7 @@
                 <div id="reveal-photo-container" class="reveal-item flex justify-center items-center gap-6 mb-6 min-h-[200px]"></div>
                 <h2 id="reveal-name" class="reveal-item title-font text-4xl font-bold text-white"></h2>
             </div>
-             <div id="reveal-instructions" class="text-gray-400 absolute bottom-10 opacity-0 transition-opacity duration-500">Use → and ← arrow keys to navigate</div>
+             <div id="reveal-instructions" class="text-gray-400 absolute bottom-10 opacity-0 transition-opacity duration-500">Tap to proceed, or use ←/→ keys to navigate</div>
         </div>
         
         <!-- Final Grid --><div id="final-screen" class="hidden text-center transition-opacity duration-1000 opacity-0">
@@ -150,37 +150,37 @@
             },
             {
                 position: 'Treasurer',
-                names: ['Devang Kushvah'],
+                names: ['Devang'],
                 photo: 'Devang_20251008_185421_0006.png'
             },
             {
                 position: 'Design Head',
-                names: ['Pradip khodifad'],
+                names: ['Pradip'],
                 photo: 'pradip_20251008_185420_0002.png'
             },
             {
                 position: 'Content Head',
-                names: ['Khushi Vadgama'],
+                names: ['Khushi'],
                 photo: 'Khushi_20251008_185420_0000.png'
             },
             {
                 position: 'Social Head',
-                names: ['Mahi parmar'],
+                names: ['Mahi'],
                 photo: 'Mahi_20251008_185421_0004.png'
             },
             {
                 position: 'Management Head',
-                names: ['Bhavya Thakur'],
+                names: ['Bhavya'],
                 photo: 'Bhavya_20251008_185421_0005.png'
             },
             {
                 position: 'Web Head',
-                names: ['Prisha Shah'],
+                names: ['Prisha'],
                 photo: 'Prisha_20251008_185421_0008.png'
             },
             {
                 position: 'Tech Head',
-                names: ['Vatsal Khatri'],
+                names: ['Vatsal'],
                 photo: 'Vatsal_20251008_185422_0011.png'
             }
         ];
@@ -314,6 +314,20 @@
         // --- Event Listeners ---
         startBtn.onclick = startCeremony;
         
+        function handleNext() {
+            if (!isCeremonyStarted || isFinalScreenShown) return;
+            currentMemberIndex++;
+            displayMember(currentMemberIndex);
+        }
+
+        function handlePrev() {
+            if (!isCeremonyStarted || isFinalScreenShown) return;
+            if (currentMemberIndex >= 0) { // Can't go back further
+                currentMemberIndex--;
+                displayMember(currentMemberIndex);
+            }
+        }
+
         function handleKeyPress(event) {
             if (event.code === 'Space' && !isCeremonyStarted) {
                 event.preventDefault();
@@ -324,17 +338,14 @@
             if (!isCeremonyStarted || isFinalScreenShown) return;
 
             if (event.code === 'ArrowRight') {
-                currentMemberIndex++;
-                displayMember(currentMemberIndex);
+                handleNext();
             } else if (event.code === 'ArrowLeft') {
-                if (currentMemberIndex >= 0) { // Can't go back further
-                    currentMemberIndex--;
-                    displayMember(currentMemberIndex);
-                }
+                handlePrev();
             }
         }
         
         window.addEventListener('keydown', handleKeyPress);
+        revealArea.addEventListener('click', handleNext);
 
 
         // --- Background Animation Script ---
@@ -415,4 +426,3 @@
     </script>
 </body>
 </html>
-
